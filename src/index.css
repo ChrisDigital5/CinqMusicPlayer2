@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #090b10;
+  --primary: #a3ff12;
+  --secondary: #13161d;
+  --text: #f7f8fa;
+  --text-secondary: #9ba3b4;
+  --hover: #baff62;
+}
+
+:root.light {
+  --background: #f2f4f8;
+  --primary: #75d800;
+  --secondary: #ffffff;
+  --text: #111318;
+  --text-secondary: #667085;
+  --hover: #86ed12;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 82% -10%, rgba(163, 255, 18, 0.08), transparent 28rem),
+    var(--background);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--background);
+  border-radius: 999px;
+  background: #303642;
+}
+
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(19, 22, 29, 0.82);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+:root.light .glass-panel {
+  border-color: rgba(17, 19, 24, 0.07);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 20px 60px rgba(35, 42, 54, 0.08);
+}
+
+.editorial-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 92%);
+}
+
+/* Performance optimizations */
+.youtube-player {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Optimize touch interactions */
+@media (hover: none) {
+  .hover\:bg-hover:hover {
+    background-color: var(--primary);
+  }
+  
+  .hover\:opacity-90:hover {
+    opacity: 1;
+  }
+  
+  .hover\:bg-primary\/20:hover {
+    background-color: transparent;
+  }
+}
+
+/* Optimize animations for mobile */
+@media (max-width: 768px) {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .animate-spin {
+    animation-duration: 1.5s;
+  }
+  
+  /* Optimize transitions */
+  .transition-transform {
+    transition-property: transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+    will-change: transform;
+  }
+  
+  /* Hardware acceleration */
+  .transform {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Reduce motion if user prefers */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
